@@ -1,0 +1,83 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Three Eyes – Bill Calculator</title>
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: #fff;
+  min-height: 100vh;
+}.page { display: none; min-height: 100vh; justify-content: center; align-items: center; position: relative; } .page.active { display: flex; }
+
+.app { width: 95%; max-width: 500px; background: rgba(255,255,255,0.08); backdrop-filter: blur(15px); border-radius: 22px; padding: 25px; box-shadow: 0 0 40px rgba(0,0,0,0.6); display: flex; flex-direction: column; }
+
+h1 { text-align: center; margin-bottom: 6px; letter-spacing: 2px; } .owner { text-align: center; font-size: 14px; opacity: 0.85; margin-bottom: 30px; }
+
+.options { display: flex; flex-direction: column; gap: 30px; } .options button { padding: 15px; border-radius: 35px; border: none; cursor: pointer; font-size: 18px; color: #fff; background: linear-gradient(135deg,#00c6ff,#0072ff); box-shadow: 0 0 18px rgba(0,114,255,0.7); transition: all 0.2s; } .options button:active { transform: translateY(2px); box-shadow: 0 0 10px rgba(0,114,255,0.9) inset; }
+
+.box { background: rgba(0,0,0,0.35); border-radius: 15px; padding: 15px; margin-bottom: 15px; box-shadow: inset 0 0 10px rgba(0,0,0,0.6); } .box label { display: block; font-size: 14px; margin-bottom: 6px; opacity: 0.9; } .box input { width: 100%; padding: 11px; border-radius: 10px; border: none; outline: none; font-size: 16px; background: rgba(255,255,255,0.12); color: #fff; } .box input[readonly] { opacity: 0.85; }
+
+.back { margin-top: 10px; background: none; border: none; color: #9adfff; cursor: pointer; font-size: 14px; } </style>
+
+</head>
+<body><!-- HOME PAGE --><div class="page active" id="home">
+  <div class="app">
+    <h1>Bill Calculator</h1>
+    <div class="owner">Owned by <b>Three Eyes</b></div>
+    <div class="options">
+      <button onclick="openPage('normal')">Normal</button>
+      <button onclick="openPage('gst')">GST</button>
+    </div>
+  </div>
+</div><!-- NORMAL PAGE --><div class="page" id="normal">
+  <div class="app">
+    <h1>Normal</h1>
+    <div class="box"><label>Gross Amount</label><input type="number" id="n_gross" oninput="calcNormal()"></div>
+    <div class="box"><label>Labour Cess (1%)</label><input id="n_lc" readonly></div>
+    <div class="box"><label>Income Tax (1%)</label><input id="n_it" readonly></div>
+    <div class="box"><label>Security Deposit (10%)</label><input id="n_sd" readonly></div>
+    <div class="box"><label>Net Payable to Contractor</label><input id="n_net" readonly></div>
+    <div class="box"><label>Passed For</label><input id="n_pass" readonly></div>
+    <button class="back" onclick="openPage('home')">← Back</button>
+  </div>
+</div><!-- GST PAGE --><div class="page" id="gst">
+  <div class="app">
+    <h1>GST</h1>
+    <div class="box"><label>Gross Amount</label><input type="number" id="g_gross" oninput="calcGst()"></div>
+    <div class="box"><label>Labour Cess (1%)</label><input id="g_lc" readonly></div>
+    <div class="box"><label>Income Tax (1%)</label><input id="g_it" readonly></div>
+    <div class="box"><label>Security Deposit (10%)</label><input id="g_sd" readonly></div>
+    <div class="box"><label>GST (2%)</label><input id="g_gst" readonly></div>
+    <div class="box"><label>Net Payable to Contractor</label><input id="g_net" readonly></div>
+    <div class="box"><label>Passed For</label><input id="g_pass" readonly></div>
+    <button class="back" onclick="openPage('home')">← Back</button>
+  </div>
+</div><script>
+function openPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function calcNormal() {
+  let g = parseFloat(n_gross.value) || 0;
+  n_lc.value = (g*0.01).toFixed(2);
+  n_it.value = (g*0.01).toFixed(2);
+  n_sd.value = (g*0.10).toFixed(2);
+  n_net.value = (g*0.88).toFixed(2);
+  n_pass.value = (g*0.89).toFixed(2);
+}
+
+function calcGst() {
+  let g = parseFloat(g_gross.value) || 0;
+  g_lc.value = (g*0.01).toFixed(2);
+  g_it.value = (g*0.01).toFixed(2);
+  g_sd.value = (g*0.10).toFixed(2);
+  g_gst.value = (g*0.02).toFixed(2);
+  g_net.value = (g*0.86).toFixed(2);
+  g_pass.value = (g*0.89).toFixed(2);
+}
+</script></body>
+</html>
